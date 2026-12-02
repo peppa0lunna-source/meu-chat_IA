@@ -71,6 +71,79 @@
   .input-bar textarea { flex: 1; resize: none; border: none; outline: none; border-radius: 8px; padding: 10px 14px; font-size: 15px; font-family: inherit; max-height: 120px; }
   .send { width: 44px; height: 44px; border-radius: 50%; border: none; background: #00a884; color: #fff; font-size: 18px; cursor: pointer; flex-shrink: 0; }
   .send:disabled { background: #9bd3c6; cursor: not-allowed; }
+
+
+  /* Oferta de produto fixa no rodapé */
+  body { padding-bottom: 112px; }
+  .sales-banner {
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 11px 20px calc(11px + env(safe-area-inset-bottom));
+    background: linear-gradient(110deg, #ffe600 0%, #ffed4a 58%, #fff4a8 100%);
+    border-top: 1px solid rgba(15, 23, 42, .12);
+    box-shadow: 0 -8px 28px rgba(2, 6, 23, .22);
+  }
+  .sales-banner-inner {
+    width: min(100%, 1050px);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+  }
+  .sales-product-info { display: flex; align-items: center; gap: 13px; min-width: 0; color: #172554; }
+  .sales-product-icon {
+    width: 48px; height: 48px; flex: 0 0 48px; display: grid; place-items: center;
+    border-radius: 13px; background: #fff; color: #3483fa;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, .12);
+  }
+  .sales-product-icon svg { width: 29px; height: 29px; }
+  .sales-product-copy { min-width: 0; }
+  .sales-product-label { display: block; margin-bottom: 2px; color: #475569; font-size: .69rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+  .sales-product-copy strong { display: block; font-size: .97rem; line-height: 1.25; }
+  .sales-product-meta { display: block; margin-top: 3px; color: #334155; font-size: .78rem; line-height: 1.35; }
+  .sales-product-offer { flex: 0 0 auto; display: flex; align-items: center; gap: 14px; }
+  .sales-product-price { text-align: right; color: #172554; white-space: nowrap; }
+  .sales-product-price strong { display: block; font-size: 1.23rem; line-height: 1.1; }
+  .sales-product-price del { margin-left: 4px; color: #64748b; font-size: .73rem; font-weight: 500; }
+  .sales-product-price span { display: block; margin-top: 3px; color: #166534; font-size: .72rem; font-weight: 800; }
+  .sales-banner-cta {
+    flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 46px; padding: .72rem 1.1rem; border: 2px solid #1d4ed8; border-radius: 12px;
+    background: #3483fa; color: #fff; text-decoration: none; font-size: .87rem; font-weight: 800;
+    letter-spacing: .01em; box-shadow: 0 5px 14px rgba(29, 78, 216, .25);
+    transition: transform .15s ease, background-color .15s ease, box-shadow .15s ease;
+  }
+  .sales-banner-cta:hover { transform: translateY(-2px); background: #2968c8; box-shadow: 0 8px 18px rgba(29, 78, 216, .32); }
+  .sales-banner-cta:focus-visible { outline: 3px solid #172554; outline-offset: 3px; }
+  @media (max-width: 680px) {
+    body { padding-bottom: 124px; }
+    .sales-banner { padding: 9px 12px calc(9px + env(safe-area-inset-bottom)); }
+    .sales-banner-inner { align-items: stretch; flex-direction: column; gap: 8px; }
+    .sales-product-info { gap: 9px; }
+    .sales-product-icon { width: 39px; height: 39px; flex-basis: 39px; border-radius: 11px; }
+    .sales-product-icon svg { width: 24px; height: 24px; }
+    .sales-product-label { font-size: .62rem; }
+    .sales-product-copy strong { font-size: .85rem; }
+    .sales-product-meta { margin-top: 2px; font-size: .69rem; }
+    .sales-product-offer { justify-content: space-between; gap: 10px; padding-left: 48px; }
+    .sales-product-price { text-align: left; }
+    .sales-product-price strong { display: inline; font-size: 1.12rem; }
+    .sales-product-price del { font-size: .68rem; }
+    .sales-product-price span { display: inline; margin-left: 5px; font-size: .67rem; }
+    .sales-banner-cta { min-height: 39px; padding: .55rem .85rem; font-size: .75rem; gap: 5px; }
+  }
+  @media (max-width: 360px) {
+    body { padding-bottom: 132px; }
+    .sales-product-meta { font-size: .64rem; }
+    .sales-product-copy strong { font-size: .8rem; }
+    .sales-product-offer { padding-left: 0; }
+    .sales-banner-cta { padding-left: .65rem; padding-right: .65rem; }
+  }
+
 </style>
 </head>
 <body>
@@ -107,6 +180,37 @@
     <button class="send" id="btnSend">➤</button>
   </div>
 </main>
+
+
+
+<!-- Oferta do produto em destaque no link do Mercado Livre -->
+<aside class="sales-banner" aria-label="Oferta: carregador super rápido 60 watts">
+  <div class="sales-banner-inner">
+    <div class="sales-product-info">
+      <div class="sales-product-icon" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="13" y="8" width="22" height="32" rx="5" stroke="currentColor" stroke-width="3"/>
+          <path d="M19 8V4m10 4V4M25 16l-5 9h6l-3 7 8-11h-6l3-5" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="sales-product-copy">
+        <span class="sales-product-label">Carregador USB-C • 60 W</span>
+        <strong>Carregador Super Rápido para Samsung, Motorola e Xiaomi</strong>
+        <span class="sales-product-meta">★ 4,7/5 · +10 mil vendidos · Frete grátis</span>
+      </div>
+    </div>
+    <div class="sales-product-offer">
+      <div class="sales-product-price" aria-label="Preço visto: 27 reais e 45 centavos, 5 por cento de desconto">
+        <strong>R$ 27,45</strong> <del>R$ 28,90</del>
+        <span>5% OFF</span>
+      </div>
+      <a class="sales-banner-cta" href="https://meli.la/1afpKG5" target="_blank" rel="noopener noreferrer" aria-label="Comprar o carregador no Mercado Livre">
+        COMPRAR AGORA <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</aside>
+
 
 <script>
 const API = "https://aihorde.net/api/v2";
