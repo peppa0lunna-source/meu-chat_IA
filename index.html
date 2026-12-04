@@ -95,12 +95,11 @@
     gap: 18px;
   }
   .sales-product-info { display: flex; align-items: center; gap: 13px; min-width: 0; color: #172554; }
-  .sales-product-icon {
-    width: 48px; height: 48px; flex: 0 0 48px; display: grid; place-items: center;
-    border-radius: 13px; background: #fff; color: #3483fa;
+  .sales-product-thumb {
+    width: 58px; height: 58px; flex: 0 0 58px; display: block;
+    border-radius: 12px; background: #fff; object-fit: contain;
     box-shadow: 0 3px 10px rgba(15, 23, 42, .12);
   }
-  .sales-product-icon svg { width: 29px; height: 29px; }
   .sales-product-copy { min-width: 0; }
   .sales-product-label { display: block; margin-bottom: 2px; color: #475569; font-size: .69rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
   .sales-product-copy strong { display: block; font-size: .97rem; line-height: 1.25; }
@@ -124,8 +123,7 @@
     .sales-banner { padding: 9px 12px calc(9px + env(safe-area-inset-bottom)); }
     .sales-banner-inner { align-items: stretch; flex-direction: column; gap: 8px; }
     .sales-product-info { gap: 9px; }
-    .sales-product-icon { width: 39px; height: 39px; flex-basis: 39px; border-radius: 11px; }
-    .sales-product-icon svg { width: 24px; height: 24px; }
+    .sales-product-thumb { width: 48px; height: 48px; flex-basis: 48px; border-radius: 10px; }
     .sales-product-label { font-size: .62rem; }
     .sales-product-copy strong { font-size: .85rem; }
     .sales-product-meta { margin-top: 2px; font-size: .69rem; }
@@ -183,28 +181,26 @@
 
 
 
-<!-- Oferta do produto em destaque no link do Mercado Livre -->
-<aside class="sales-banner" aria-label="Oferta: carregador super rápido 60 watts">
+<!-- Oferta do carregador Fast Plug mostrado no anúncio do Mercado Livre -->
+<aside class="sales-banner" aria-label="Oferta do carregador Fast Plug com cabo USB-C">
   <div class="sales-banner-inner">
     <div class="sales-product-info">
-      <div class="sales-product-icon" aria-hidden="true">
-        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="13" y="8" width="22" height="32" rx="5" stroke="currentColor" stroke-width="3"/>
-          <path d="M19 8V4m10 4V4M25 16l-5 9h6l-3 7 8-11h-6l3-5" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </div>
+      <img class="sales-product-thumb"
+           src="https://http2.mlstatic.com/D_NQ_NP_767887-MLA120087704221_102026-F.webp"
+           alt="Carregador Fast Plug preto com cabo USB-C, foto do anúncio"
+           loading="lazy" referrerpolicy="no-referrer">
       <div class="sales-product-copy">
-        <span class="sales-product-label">Carregador USB-C • 60 W</span>
-        <strong>Carregador Super Rápido para Samsung, Motorola e Xiaomi</strong>
-        <span class="sales-product-meta">★ 4,7/5 · +10 mil vendidos · Frete grátis</span>
+        <span class="sales-product-label">FAST PLUG • Carregador turbo</span>
+        <strong>Carregador de parede com cabo USB-C de 1 m</strong>
+        <span class="sales-product-meta">★ 4,6/5 · +10 mil vendidos · Consulte o frete</span>
       </div>
     </div>
     <div class="sales-product-offer">
-      <div class="sales-product-price" aria-label="Preço visto: 27 reais e 45 centavos, 5 por cento de desconto">
-        <strong>R$ 27,45</strong> <del>R$ 28,90</del>
-        <span>5% OFF</span>
+      <div class="sales-product-price" aria-label="Preço: 28 reais e 49 centavos">
+        <strong>R$ 28,49</strong>
+        <span>59% OFF · de R$ 69,99</span>
       </div>
-      <a class="sales-banner-cta" href="https://meli.la/1afpKG5" target="_blank" rel="noopener noreferrer" aria-label="Comprar o carregador no Mercado Livre">
+      <a class="sales-banner-cta" href="https://meli.la/1z4rp6s" target="_blank" rel="noopener noreferrer" aria-label="Comprar o carregador Fast Plug no Mercado Livre">
         COMPRAR AGORA <span aria-hidden="true">→</span>
       </a>
     </div>
